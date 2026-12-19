@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://ceb5koqmyws0k"]
+
+[ext_resource type="Texture2D" uid="uid://taqpu5yragyu" path="res://gridGreybox.webp" id="1_kd3dr"]
+[ext_resource type="PackedScene" uid="uid://btud3jb3wwebc" path="res://player.tscn" id="2_t8xvt"]
+[ext_resource type="PackedScene" uid="uid://dbi6yadu2weie" path="res://enemy.tscn" id="3_t8xvt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kd3dr"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_t8xvt"]
+sky_material = SubResource("ProceduralSkyMaterial_kd3dr")
+
+[sub_resource type="Environment" id="Environment_e45ol"]
+background_mode = 2
+sky = SubResource("Sky_t8xvt")
+glow_enabled = true
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_7k104"]
+vertices = PackedVector3Array(3.25, 0.22330618, -2.25, 3.5, 0.22330618, -0.5, 4.5, 0.22330618, -0.75, 4.5, 0.22330618, -4.5, 1.75, 0.22330618, 1.75, 1.75, 0.22330618, -2, -4.5, 0.22330618, -4.5, -4.5, 0.22330618, 4.5, 2.25, 0.22330618, 4.5, 2.25, 0.22330618, 2, 3.5, 0.22330618, 1.75, 4.5, 0.22330618, 4.5)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(9, 8, 4), PackedInt32Array(4, 8, 7), PackedInt32Array(0, 5, 3), PackedInt32Array(3, 5, 6), PackedInt32Array(1, 2, 10), PackedInt32Array(10, 2, 11), PackedInt32Array(9, 10, 8), PackedInt32Array(8, 10, 11)]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l3w5t"]
+albedo_texture = ExtResource("1_kd3dr")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e45ol"]
+albedo_texture = ExtResource("1_kd3dr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onxfu"]
+albedo_texture = ExtResource("1_kd3dr")
+uv1_scale = Vector3(2.995, 2.995, 2.995)
+
+[node name="ShootMechanic" type="Node3D" unique_id=1026904266]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=893236529]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1395996936]
+environment = SubResource("Environment_e45ol")
+
+[node name="player" parent="." unique_id=2067012266 instance=ExtResource("2_t8xvt")]
+transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0.417755, 0)
+
+[node name="Camera3D" parent="player/head" parent_id_path=PackedInt32Array(2067012266, 2039777193) index="0" unique_id=1345091616]
+transform = Transform3D(7.4074073, 0, 0, 0, 7.4074073, 0, 0, 0, 7.4074073, 0, 0.8136287, 0.47289917)
+current = true
+
+[node name="enemy" parent="." unique_id=2103892010 instance=ExtResource("3_t8xvt")]
+transform = Transform3D(0.095, 0, 0, 0, 0.095, 0, 0, 0, 0.095, -3.315292, 0.38952267, 0)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=102135381]
+navigation_mesh = SubResource("NavigationMesh_7k104")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="NavigationRegion3D" unique_id=117514866]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1550131152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07922363, 0)
+size = Vector3(10, 0.1, 10)
+material = SubResource("StandardMaterial3D_l3w5t")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=402717438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6353083, -0.026693821, -0.22921753)
+material_override = SubResource("StandardMaterial3D_e45ol")
+size = Vector3(0.5, 3, 3)
+material = SubResource("StandardMaterial3D_onxfu")
+
+[editable path="player"]
