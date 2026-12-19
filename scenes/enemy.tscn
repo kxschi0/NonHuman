@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dbi6yadu2weie"]
+
+[ext_resource type="Script" uid="uid://cfydacd3ogil1" path="res://scripts/enemy.gd" id="1_7p1mj"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g0y72"]
+radius = 0.888
+height = 7.589
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87afh"]
+albedo_color = Color(1, 0.019607844, 0.019607844, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_whsqx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qi2p4"]
+emission_enabled = true
+emission = Color(1.3177986, 0.829426, 7.3158776e-07, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7k104"]
+material = SubResource("StandardMaterial3D_qi2p4")
+size = Vector3(1, 0.5756836, 0.41992188)
+
+[node name="enemy" type="CharacterBody3D" unique_id=2103892010]
+script = ExtResource("1_7p1mj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1944654128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+mesh = SubResource("CapsuleMesh_g0y72")
+surface_material_override/0 = SubResource("StandardMaterial3D_87afh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1198406108]
+shape = SubResource("CapsuleShape3D_whsqx")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1342516164]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1006019119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.787842, -0.70996094)
+mesh = SubResource("BoxMesh_7k104")
