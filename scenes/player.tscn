@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btud3jb3wwebc"]
 
-[ext_resource type="Script" uid="uid://c81fya6d0562d" path="res://player.gd" id="1_4flbx"]
-[ext_resource type="Script" uid="uid://31kxxygowjng" path="res://head.gd" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://c81fya6d0562d" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://31kxxygowjng" path="res://scripts/head.gd" id="2_qhqgy"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_whsqx"]
 height = 5.101
@@ -12,7 +12,7 @@ albedo_color = Color(0.4536875, 0.4428657, 0, 1)
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_whsqx"]
 
 [node name="player" type="CharacterBody3D" unique_id=2067012266 groups=["player"]]
-script = ExtResource("1_4flbx")
+script = ExtResource("1_g2els")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=594507186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.520967, 0)
@@ -24,7 +24,7 @@ shape = SubResource("CapsuleShape3D_whsqx")
 
 [node name="head" type="Node3D" parent="." unique_id=2039777193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7894473, 0)
-script = ExtResource("2_onrkg")
+script = ExtResource("2_qhqgy")
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=1345091616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8136287, -0.18218851)

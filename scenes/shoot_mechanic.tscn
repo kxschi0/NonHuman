@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ceb5koqmyws0k"]
 
 [ext_resource type="Texture2D" uid="uid://taqpu5yragyu" path="res://gridGreybox.webp" id="1_kd3dr"]
-[ext_resource type="PackedScene" uid="uid://btud3jb3wwebc" path="res://player.tscn" id="2_t8xvt"]
-[ext_resource type="PackedScene" uid="uid://dbi6yadu2weie" path="res://enemy.tscn" id="3_t8xvt"]
+[ext_resource type="PackedScene" uid="uid://btud3jb3wwebc" path="res://scenes/player.tscn" id="2_t8xvt"]
+[ext_resource type="PackedScene" uid="uid://dbi6yadu2weie" path="res://scenes/enemy.tscn" id="3_t8xvt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kd3dr"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
